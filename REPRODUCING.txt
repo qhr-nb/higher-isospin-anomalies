@@ -1,0 +1,34 @@
+Mixed gravitational anomalies and charged fermion masses at higher weak isospin
+Anonymous research manuscript, 2026-12-21
+
+Build the paper from this directory with Tectonic or run pdflatex twice.
+The bibliography is embedded in the TeX source. The author line is in
+the opening center environment. The manuscript discloses AI assistance.
+
+    tectonic anomalies.tex
+
+Reproduce Table 1 and the triplet height coefficient with PARI/GP 2.17.4.
+
+    gp -fq anomaly_ranks.gp
+
+The reference output is ranks.txt. The PARI stack-size notification may
+appear on stderr. The derivative column is a numerical estimate of the
+first nonzero derivative, without the factorial used for Taylor coefficients.
+The numerical zero threshold depends on the chosen precision.
+
+Reproduce Table 2 and the exact charge tests with Python 3.9 or newer.
+
+    python check_spectra.py
+
+The reference output is spectra.txt. No third-party Python packages or
+network connections are needed for the calculations. Keep assertions
+enabled. The finite exceptional search is over q = 3 through 50 and
+uses the rational root theorem. The separate checks of tangent points
+use q = 3 through 100. The code checks examples of the symbolic results.
+Their proofs appear in the manuscript.
+
+Cremona database cross-reference for the triplet curve
+https://github.com/JohnCremona/ecdata/tree/master/allgens
+File allgens.10000-19999, record 15552 bq 2, LMFDB label 15552.w1.
+The basis used for the numerical coefficient is (18,72), (9,9).
+

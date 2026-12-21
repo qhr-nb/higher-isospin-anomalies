@@ -1,0 +1,10 @@
+Tangent and anomaly-free points verified for 3 <= q <= 100.
+Exceptional rational points for 3 <= q <= 50, excluding k=1
+q,k,c,minimum
+8,3,4,4
+25,4,10,5
+25,20,4,21
+36,6,11,7
+36,25,24/5,26
+49,20,7,21
+All checks passed.

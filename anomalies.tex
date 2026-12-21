@@ -1,0 +1,610 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.18in,vmargin=1.07in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{20,61,87}
+\definecolor{link}{RGB}{13,91,119}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Mixed gravitational anomalies and charged fermion masses at higher weak isospin}]{hyperref}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\emc}{Q_{\rm em}}
+\newcommand{\grav}{\mathcal G}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\linespread{1.045}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1em}
+\pagestyle{myheadings}
+\markright{\small\color{ink}Mixed gravitational anomalies and charged fermion masses}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Mixed gravitational anomalies and charged\\[4pt]
+fermion masses at higher weak isospin\par}
+\medskip
+% Insert author names and affiliations here for a signed version.
+{\small Anonymous manuscript \quad $\cdot$ \quad 2026-12-21}
+\end{center}
+\begin{abstract}
+We study the one-family $\SU(N)\times\SU(2)\times\U(1)$ spectra of L\"u
+and Minahan, with a quark and a lepton multiplet of weak dimension $q$ and nonzero hypercharges.
+For every $N\ge3$ and $q\ge3$, infinitely many quantized hypercharge
+assignments cancel all perturbative gauge anomalies and admit electromagnetic
+pairing of the colored fields while retaining a mixed gravitational anomaly.
+We prove this by exhibiting a point of infinite order on a family of
+Mordell curves independent of $N$. Exactly one paired assignment also
+cancels the mixed anomaly, up to normalization and relabeling.
+For each remaining assignment four additional non-Abelian singlets
+suffice and are necessary for local anomaly cancellation. If every charged
+fermion must also acquire a mass, the minimum is $q+1$ outside an
+explicit finite set at each $q$. We determine that set through $q=50$,
+give renormalizable realizations, and derive a height asymptotic for
+the number of paired assignments. The classification is unconditional.
+\end{abstract}
+
+\section{Introduction}
+Charge quantization, the existence of fermion masses and anomaly cancellation
+jointly constrain chiral spectra \cite{Rudaz,Lew}. For a single standard
+family, Lohitsiri and Tong used the cubic case of Fermat's last theorem
+to show that quantized hypercharges satisfying the gauge constraints
+automatically obey the mixed gravitational constraint \cite{LT}.
+L\"u and Minahan studied higher weak representations and asked in their
+conclusion whether the implication might persist \cite{LM}.
+
+We answer their question for every higher weak dimension. We impose an
+additional physical requirement from the start: a surviving electromagnetic
+circle must allow all colored fermions to pair. This selects an arithmetic
+progression of charges. The resulting plane cubic has a rational point whose
+order changes from three at $q=2$ to infinity for every $q\ge3$.
+
+The distinction between gauge consistency and mass generation survives
+the addition of singlets. For example, at $q=8$ a generic anomalous
+assignment requires four new Weyl fields to cancel the anomaly and nine
+to give masses to all charged fields. One exceptional assignment needs
+only four for both purposes. The exceptional set can be computed without
+generating the rational points of an elliptic curve.
+
+The order of the constraints matters for the geometry. For triplets,
+imposing mixed cancellation first gives the color-dependent elliptic
+curves in \cite{LM}. Imposing colored pairing first gives a single
+rank-two curve for all colors. Its intersection with the mixed condition
+is a single charge assignment up to equivalence. More generally, the
+rank controls how quickly the number of paired spectra grows with the
+maximum primitive charge. This provides a precise role for the
+Birch--Swinnerton-Dyer rank relation in the counting problem.
+
+We distinguish local anomaly equations from the global weak anomaly,
+and classical mass generation from a fit to measured electroweak data.
+The minimality statements count added Weyl fields with the original
+charges fixed.
+
+\newpage
+\section{The spectrum and its paired locus}\label{sec:setup}
+We work on spin four-manifolds with the direct product gauge group
+$\SU(N)\times\SU(2)\times\U(1)_Y$, $N\ge3$. Write $j=(q-1)/2$,
+$q\ge2$, and $M_j=\{-j,-j+1,\ldots,j\}$. All fermions are left-handed
+Weyl fields. The starting content is that of \cite[Sec.~2]{LM}.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Field & $\SU(N)$ & $\SU(2)$ dimension & $Y$\\
+\midrule
+$Q$ & $\mathbf N$ & $q$ & $A$\\
+$W_i$, $1\le i\le q$ & $\overline{\mathbf N}$ & 1 & $w_i$\\
+$L$ & $\mathbf 1$ & $q$ & $\ell$\\
+$E$ & $\mathbf 1$ & 1 & $e$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Compactness gives rational charge ratios. We identify simultaneous
+rescalings and permutations of the $W_i$, and use the primitive integral
+representative when quoting a height. We restrict to $A\ne0$, choosing
+$A>0$. The pure color anomaly cancels by multiplicity. Removing common
+Dynkin indices, the gauge conditions and the remaining mixed coefficient are
+\begin{align}
+q A+\sum_i w_i&=0,\qquad NA+\ell=0, \label{linear}\\
+Nq A^3+N\sum_i w_i^3+q\ell^3+e^3&=0, \label{cube}\\
+\grav=N(qA+\sum_i w_i)+q\ell+e&=e-qNA. \label{gravity}
+\end{align}
+The ordinary global $\SU(2)$ anomaly requires $(N+1)q(q^2-1)/6$ even
+\cite{WWW}, excluding even $N$ for $q\equiv2\pmod4$. Statements about local
+equations hold for all $N$. Singlets cannot change this global test.
+
+\paragraph{Electromagnetic pairing.}
+Take a mixed generator $\emc=T_3+Y/d$ with $d\ne0$ rational. By a weak
+Weyl reflection and reversal of the electromagnetic generator take $d>0$.
+A full-rank colored mass matrix preserving color and $\emc$ requires
+opposite charges with equal multiplicity. The $Q_m$ have distinct charges,
+so the condition is exactly
+\begin{equation}
+ w_m=-A-dm,\quad m\in M_j. \label{paired}
+\end{equation}
+The parameters $t=d/(2NA)>0$, $c=e/(NA)$ and $D=q(q^2-1)$ remove
+the normalization and the color dependence. Using $\sum m=\sum m^3=0$
+and $\sum m^2=D/12$ in \eqref{cube} gives
+\begin{equation}
+ \boxed{c^3=q+Dt^2},\qquad \ell=-NA,\qquad \grav=NA(c-q).
+ \label{plane}
+\end{equation}
+Every rational point with $t>0$ gives such a spectrum. Its ordered spacings
+recover $d/A$, proving injectivity after our identifications. At $A=0$,
+pairing instead gives $w_m=-dm$, $\ell=e=0$ and $\grav=0$.
+
+\newpage
+\section{Failure of automatic mixed cancellation}
+\begin{thm}\label{thm:main}
+For every $q\ge3$ and $N\ge3$ there are infinitely many inequivalent
+quantized spectra satisfying \eqref{linear}--\eqref{cube} and \eqref{paired}
+with $\grav\ne0$. For every $q\ge2$ the unique paired spectrum on the
+$A>0$ branch with $\grav=0$ is
+\begin{equation}
+ A=1,\qquad w_m=-1-2Nm,\qquad \ell=-N,\qquad e=qN. \label{unique}
+\end{equation}
+\end{thm}
+
+\begin{proof}
+The condition $\grav=0$ fixes $c=q$, hence $t=1$. To prove infinitude,
+write the projective completion of \eqref{plane} in Weierstrass form via
+$x=Dc$, $y=D^2t$:
+\begin{equation}
+ C_q:\ y^2=x^3-qD^3,\qquad P_q=(qD,D^2). \label{mordell}
+\end{equation}
+The discriminant is nonzero. Suppose that $P_q$ has finite order $n$.
+Choose a prime $p$ of good reduction, $p>3$, with $p\equiv-1\bmod 6n$,
+using Dirichlet's theorem. Cubing permutes $\mathbb F_p$, so each $y$
+gives exactly one $x$ and $\#C_q(\mathbb F_p)=p+1$. Injectivity of
+prime-to-$p$ torsion under good reduction \cite[Ch.~VII]{Sil} yields
+$n\mid p+1$, hence $n\mid6$.
+
+The nonzero $y$ excludes orders one and two. For $y^2=x^3-b$ a point of
+order three satisfies $x=0$ or $x^3=4b$, by equating $x(2P)$ and $x(P)$.
+At $P_q$, the second equality requires $q^2=4$. If $n=6$, $3P_q$
+would give a rational root of $x^3=qD^3$, forcing $q$ to be a cube.
+But $2P_q$ would have order three, with
+\[
+ x(2P_q)=q^2(q^2+8)/4\ne0,
+\]
+forcing $4q$ to be a cube as well. This is impossible. Thus $P_q$ has
+infinite order for $q\ge3$. For $q=2$ it has order three.
+
+Negation reverses $t$, so infinitely many multiples survive $t>0$.
+Removing the unique solution \eqref{unique} proves the claim.
+\end{proof}
+
+\paragraph{A uniform witness.}
+The tangent at $(q,1)$ on \eqref{plane} produces a second $c$-value.
+Taking the positive sign for $t$ gives
+\[
+ c_2=\frac{q(q^2+8)}{4(q^2-1)},\qquad
+ t_2=\left|1-\frac{3q}{2(q^2-1)}(q-c_2)\right|.
+\]
+For $q\ge3$, $c_2<q$ and $t_2\ne0$ since $2P_q$ has infinite order.
+This pair alone supplies a counterexample for each higher representation.
+For example, $q=3$ gives $c_2=51/32$ and $t_2=107/512$.
+
+\paragraph{Why the doublet is exceptional.}
+At $q=2$ the two colored singlet charges automatically lie symmetrically
+about $-A$. In fact \eqref{plane} becomes
+$c^3=(1+t)^3+(1-t)^3$. The cubic case of Fermat's last theorem forces
+$t=1$ for positive rational $t$, recovering the doublet result
+\cite{LT}. The loss of torsion for $P_q$ explains why the same conclusion
+fails even within the arithmetic progressions at higher $q$.
+
+\newpage
+\section{Two minimum singlet counts}\label{sec:minimum}
+Keep the initial charges fixed. New fermions are left-handed singlets of
+both non-Abelian factors and may have rational hypercharges in the chosen
+units. In fact, the constructions below preserve the original integral
+charge lattice. We allow invariant bare masses and renormalizable Yukawa
+couplings to colorless scalars, with only electrically neutral vacuum
+expectation values. Neutral fermions may remain massless.
+
+\begin{prop}\label{four}
+For any quantized spectrum with vanishing local gauge anomalies and a
+nonzero mixed coefficient $\grav$, the minimum number of such singlets
+needed to cancel all local anomalies is four.
+\end{prop}
+\begin{proof}
+The added charges must sum to $-\grav$ and their cubes to zero.
+For up to three charges the exponent-three case of Fermat's last theorem
+forces a zero and an opposite pair after padding by zeros \cite{LT}.
+For sufficiency use $(-\grav/6)(-1,-12,9,10)$, the taxicab construction
+of \cite[Sec.~4.2]{CGK}. In integral units $\sum Y^3=0$ including
+multiplicities gives $\grav\equiv0\pmod6$ by $z^3\equiv z\pmod6$.
+\end{proof}
+
+\paragraph{Residual charges.}
+Set $k=1/t=2NA/d$ and $u=kc$. The colorless electromagnetic charges
+form a multiset
+\begin{equation}
+ S=\{m-k/2:m\in M_j\}\ \sqcup\ \{u/2\},
+ \qquad u^3=qk(k^2+q^2-1). \label{residual}
+\end{equation}
+For $s>0$ let $b_s$ be the multiplicity of $s$ in $S$ minus that of
+$-s$. A charged Dirac mass matrix couples these sectors and its rank
+is bounded by the smaller multiplicity. Each new singlet
+can remove at most one unit of imbalance at one magnitude.
+
+\begin{thm}\label{thm:count}
+The minimum number of new singlets for local anomaly cancellation and
+masses for every charged fermion is
+\begin{equation}
+ \nu=\sum_{s>0}|b_s|. \label{imbalance}
+\end{equation}
+At this minimum the added hypercharges are unique as a multiset.
+\end{thm}
+\begin{proof}
+The rank bound gives necessity. Match opposite pairs within $S$, discard
+zeros, and for each remaining charge $s'$ add one singlet of hypercharge
+$-ds'$. These are integral in integral units since $dm=-A-w_m$.
+The completed spectrum has zero electromagnetic trace and cubic trace.
+For the complete set of fields,
+\[
+ \Tr\emc=\Tr Y/d,\qquad
+ \Tr\emc^3=\Tr Y^3/d^3+3\Tr(T_3^2Y)/d.
+\]
+The mixed weak trace vanishes by \eqref{linear}. The singlets leave both
+non-Abelian constraints intact. This proves local cancellation. The
+construction in Section~\ref{sec:mass} realizes each pairing. Equality in
+the lower bound forces every added charge to compensate a deficit.
+\end{proof}
+
+\newpage
+\section{The finite exceptional set}\label{sec:exception}
+\begin{thm}\label{thm:exceptions}
+For fixed $q\ge3$ the mass minimum on the paired locus is
+\begin{equation}
+ \nu=
+ \begin{cases}
+ 0 & k=1,\\
+ k+1 & k\in\{2,\ldots,q-1\},\\
+ q-1 & 0<k<1\ \text{and}\ k-u\in 2M_j,\\
+ q+1 & \text{otherwise}.
+ \end{cases} \label{count}
+\end{equation}
+Here $2M_j=\{2m:m\in M_j\}$. Only finitely many rational points at
+each $q$ give $\nu<q+1$.
+\end{thm}
+\begin{proof}
+Two weights in $L$ are opposite precisely when $m+m'=k$. A fixed point
+of this reflection has zero charge and needs no partner. The overlap of
+$M_j$ with $k-M_j$ has size $q-k$ for integral $1\le k<q$ and zero
+otherwise. For integral $1\le k<q$, removing the overlap leaves
+the $k$ lowest weights of $L$, all with negative electric charge.
+At $k=1$, $u=q$ and $E$ pairs with the last one.
+
+For $k>1$, the identity
+\begin{align*}
+ u^3-(q+k-1)^3
+  =(k-1)(q-1)\big[(k-1)^2+(q-1)^2-1\big]
+\end{align*}
+implies $u>q+k-1$. Hence $E$ exceeds every $L$ charge in magnitude.
+For $0<k<1$ no two $L$ weights pair. The only possible removal is
+$E$ with one $L_m$, requiring $2m=k-u$. This proves \eqref{count}.
+
+For integral $k$ in the indicated range test whether $qk(k^2+q^2-1)$ is
+a perfect cube. For $0<k<1$ the same identity gives $k<u<k+q-1$
+(the lower inequality follows from \eqref{residual}). Thus $h=u-k$
+must be a positive integer of parity $q-1$ with $h\le q-3$. For each such
+$h$ solve
+\begin{equation}
+ (q-1)k^3-3hk^2+[q(q^2-1)-3h^2]k-h^3=0. \label{small}
+\end{equation}
+In lowest terms $k=a/b$ has $a\mid h^3$, $b\mid q-1$. This is a finite
+test and every accepted root gives a point via $t=1/k$, $c=u/k$.
+\end{proof}
+
+\paragraph{Consequences.}
+At each $q$ infinitely many paired spectra require $q+1$ additional
+singlets, while four always repair the local anomaly alone. The difference
+$q-3$ is unbounded as $q$ varies. For $q=3$, $k=2$ fails the cube test
+and the interval for $h$ is empty. Every anomalous paired triplet thus
+needs exactly four singlets for either task, with the mass requirement
+fixing their charges.
+
+For a prescribed $q$ the search has at most $q-1$ integer cube tests
+and $\sum_h \sigma_0(h^3)\sigma_0(q-1)$ candidate fractions, with
+$\sigma_0$ the number of positive divisors and $h$ as above. In particular,
+the finite search for a reduction in the number of new fields applies
+even on curves of large rank.
+
+\newpage
+\section{Renormalizable mass generation}\label{sec:mass}
+We now construct the mass terms used in Theorem~\ref{thm:count}.
+Representations in this section are labeled by weak spin. Scalars are
+color singlets. The construction gives an existence result at tree level,
+allowing independent Yukawa couplings and a finite scalar sector.
+
+\paragraph{Colored fields.}
+Introduce spin-$j$ scalars $H_m$ with $Y=dm$ and a vacuum in weight
+$-m$. A Yukawa invariant $(QH_m)_0 W_m$ then picks out $Q_m$ with
+nonzero Clebsch--Gordan coefficient. Here the subscript denotes a spin
+projection. One may identify opposite scalar representations by conjugation.
+Nonzero coefficients for each $m$ give a full-rank colored mass matrix.
+
+\paragraph{Colorless fields.}
+For $L_m$ paired with a singlet $S_z$ of hypercharge $z$ (including
+$E$), the condition $m+(\ell+z)/d=0$ permits a spin-$j$ scalar of
+hypercharge $dm$ and weight $-m$. Use $(LH_m)_0 S_z$.
+Opposite singlets can have a bare mass. The remaining possibility is a
+pair internal to $L$. For $m+m'=k$ use a scalar $K$ of spin $2j$,
+hypercharge $2NA$ and vacuum weight $-k$, with coupling
+\[
+ \big[(LL)_{2j}K\big]_0 .
+\]
+The Lorentz scalar bilinear of identical left-handed fermions is symmetric
+in the weak indices. The highest-spin channel belongs to the symmetric
+square. At fixed $m+m'=k$ its coefficients have magnitudes
+\[
+ \big|\langle j,m;j,m'\mid 2j,k\rangle\big|=
+ \left[\frac{\binom{2j}{j+m}\binom{2j}{j+m'}}
+ {\binom{4j}{2j+k}}\right]^{1/2}>0,
+\]
+as follows by lowering the highest-weight vector. Thus this one coupling
+fills every required reflected pair. A fixed weight $m=k/2$ can receive
+a neutral Majorana mass. The singlet couplings can be chosen on the
+remaining weights, giving maximal charged rank simultaneously.
+
+\paragraph{Existence of an aligned vacuum.}
+Let $B$ be a real weak adjoint of zero hypercharge. Write $J^a_\Phi$
+for the generators acting on each complex scalar $\Phi$. With positive
+coefficients and $v,v_\Phi>0$ the gauge-invariant potential
+\begin{equation}
+ V=\lambda(B^aB^a-v^2)^2+\sum_\Phi
+ \left[\lambda_\Phi(\Phi^\dagger\Phi-v_\Phi^2)^2+
+ \eta_\Phi\left\|\left(B^aJ^a_\Phi+vY_\Phi/d\right)\Phi\right\|^2\right]
+ \label{potential}
+\end{equation}
+has a zero-energy minimum at $B^a=v\delta^{a3}$ and the prescribed
+weights. Every term has degree at most four. The adjoint leaves the
+weak Cartan, and a nonzero-weight $H_m$ leaves just the mixed circle
+in the connected electroweak stabilizer. Additional scalar phases may be
+flat in this construction. The next example fixes them explicitly.
+
+\newpage
+\section{Triplets and an eight-dimensional example}
+\paragraph{Triplets with zero mixed anomaly.}
+For $q=3$ take \eqref{unique} and $d=2N$. The colorless charges are
+$(-3/2,-1/2,1/2,3/2)$. The minimal scalar content for direct
+renormalizable masses in this branch consists of a real triplet $B_0$,
+a complex triplet $H_{2N}$ and a complex quintet $K_{2N}$, where the
+subscripts are hypercharges. The three $W_i$ require weak
+triplets of hypercharges $0,\pm2N$, with conjugation supplying the
+negative one. The $L_{-1}$ component pairs with $E$ through $H^*$.
+The two remaining $L$ components must pair with each other. Their
+symmetric product contains spin zero and two, and only spin two contains
+the required scalar weight $-1$. This proves minimality among irreducible
+scalar multiplets with the original fermions. The interactions are
+\[
+ (QH)_0 W_{+1},\quad (QB)_0W_0,\quad (QH^*)_0W_{-1},\quad
+ (LH^*)_0 E,\quad [(LL)_2K]_0 ,
+\]
+where conjugate multiplets are identified with the dual spin representation.
+In \eqref{potential} keep $B,H$ and add
+$\eta\|vK-\alpha(BH)_2\|^2$ with $\eta>0$ and $\alpha\ne0$.
+At the minimum $B$ fixes the axis and $H$ has weight $-1$. Their spin-two
+product is nonzero. The new square fixes $K$ including its phase, and
+the remaining phase of $H$ is gauge. This realizes all the masses at
+a global minimum isolated modulo gauge transformations.
+
+\paragraph{A rank-two triplet curve.}
+For $q=3$, $X=6c$, $Y'=72t$ give
+\[
+ (Y')^2=X^3-648.
+\]
+Cremona curve $15552\mathrm{bq}2$ has generators $(18,72)$ and $(9,9)$
+\cite{Cremona}. The first yields \eqref{unique}. The second gives $k=8$,
+$c=3/2$. In integral units a representative is
+\[
+ A=4,\quad w=(-4-N,-4,-4+N),\quad \ell=-4N,\quad e=6N.
+\]
+Here $d=N$, $\grav=-6N$ and $S=\{-5,-4,-3,6\}$. The taxicab repair
+$N(-1,-12,9,10)$ cancels the local anomalies but leaves charged fields
+unpaired. The unique minimum mass completion is $N(3,4,5,-6)$.
+Both vectors sum to $6N$ and have vanishing cube sum.
+
+\paragraph{A smaller completion at $q=8$.}
+At $k=3$ the cube test gives $u=12$ and $c=4$. The electromagnetic
+charges are $S=\{-5,-4,-3,-2,-1,0,1,2,6\}$.
+Internal pairing removes $\pm1,\pm2$ and the neutral entry needs no
+partner. Exactly the same four residual charges occur as in the triplet
+example. The minimum drops from nine to four. In units $A=3$ one has
+$d=2N$ and the additional hypercharges are $2N(3,4,5,-6)$.
+The internal pair masses arise from a spin-seven scalar with vacuum
+weight $-3$, as in Section~\ref{sec:mass}.
+
+\newpage
+\section{Counting primitive assignments and the BSD relation}
+The arithmetic cost of a charge cutoff can be quantified. Fix $q,N$ and
+let $H$ be the largest absolute value among $A,w_i,\ell,e$ in primitive
+integer units before adding singlets. Write $F_{N,q}(B)$ for the number
+of inequivalent paired assignments of height at most $B$. Let $r$ and
+$\tau$ be the rank and torsion order of $C_q(\QQ)$. For a free basis
+write the canonical height as $\widehat h(\mathbf n)=\mathbf n^T G\mathbf n$,
+normalized by $\widehat h(P)=\frac12 h(x(P))+O(1)$ with logarithmic
+height $h$. Set $R=\det G$ and let $V_r$ denote the volume of the unit
+ball in $\mathbb R^r$.
+
+\begin{cor}\label{height}
+For $q\ge3$,
+\begin{equation}
+ F_{N,q}(B)=\frac{\tau V_r}{2\,3^{r/2}\sqrt{R}}(\log B)^{r/2}
+             +O_{N,q}\big((\log B)^{(r-1)/2}\big).
+ \label{asymptotic}
+\end{equation}
+The same estimate holds when counting only assignments with $\nu=q+1$.
+\end{cor}
+\begin{proof}
+In projective coordinates $[C:T:Z]$ with $c=C/Z$ and $t=T/Z$, the
+map to charges is
+\[
+ [C:T:Z]\longmapsto [Z:\{-Z-2NmT\}_{m\in M_j}:-NZ:NC].
+\]
+For a fixed labeling this is a rational linear embedding, with a linear
+inverse on its image. It changes logarithmic projective height by $O_{N,q}(1)$.
+The transformation to \eqref{mordell} is also linear projectively.
+On that cubic the line at infinity cuts out three times the origin.
+Consequently $\log H=3\widehat h+O_{N,q}(1)$ by the height comparison
+for symmetric divisors \cite[Ch.~VIII]{Sil}.
+
+In each torsion translate the integer vectors lie between ellipsoids
+$\mathbf n^TG\mathbf n\le(\log B\pm O(1))/3$. Comparing unit cubes
+centered on lattice points with the enclosed volume gives an error of
+order $(\log B)^{(r-1)/2}$, from a bounded-width boundary shell.
+The two signs of $t$ yield the same unordered progression and exhaust
+the relabeling ambiguity. Points at infinity and with $t=0$ contribute
+at most a bounded correction. Theorem~\ref{thm:exceptions} removes
+only finitely many more points.
+\end{proof}
+
+The Birch--Swinnerton-Dyer rank relation $r=\ord_{s=1}L(C_q,s)$
+would identify the exponent in \eqref{asymptotic} with half the central
+vanishing order. A recent preprint reports a proof over $\QQ$ \cite{BSD}.
+All preceding arguments use algebraic rank only. For triplets $r=2$,
+$\tau=1$, and the leading coefficient in the count is $\pi/(6\sqrt R)$.
+On the basis in Section~7 the PARI/GP height matrix in Cremona's
+normalization equals $2G$ \cite{Pari}. Dividing the matrix by two
+before taking its determinant gives $R\simeq0.31374600$. Therefore
+\[
+ F_{N,3}(B)=\frac{\pi}{6\sqrt R}\log B+O_N(\sqrt{\log B}),
+ \qquad \frac{\pi}{6\sqrt R}\simeq 0.93478024.
+\]
+The exponent concerns the growth of a set of hypercharges. The gauge
+group has one Abelian factor throughout.
+
+At fixed $q$ the spectra with fewer than $q+1$ extra singlets have
+bounded count. It follows that their proportion among paired assignments
+of height at most $B$ is $O_{N,q}((\log B)^{-r/2})$.
+This is a density statement for a specified ordering by height, independent
+of any probability measure on gauge theories.
+
+\newpage
+\section{Reproducible calculations and scope}
+Table~\ref{tab:rank} compares the algebraic rank bounds returned by
+\texttt{ellrank} with the numerical order from \texttt{ellanalyticrank}
+in PARI/GP 2.17.4 \cite{Pari}. The latter applies a zero threshold at
+finite precision. The displayed derivative is $L^{(r)}(C_q,1)$, with
+no factorial division. The sample includes the doublet for comparison.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$q$ & Conductor & $\tau$ & Rank bounds & Numerical order & Derivative\\
+\midrule
+2 & 27 & 3 & $[0,0]$ & 0 & 0.588880\\
+3 & 15,552 & 1 & $[2,2]$ & 2 & 12.433364\\
+4 & 2,700 & 1 & $[1,1]$ & 1 & 2.989334\\
+5 & 43,200 & 1 & $[1,1]$ & 1 & 5.571919\\
+6 & 297,675 & 1 & $[2,2]$ & 2 & 23.241980\\
+7 & 5,292 & 1 & $[1,1]$ & 1 & 3.782790\\
+8 & 1,764 & 2 & $[1,1]$ & 1 & 2.901962\\
+9 & 97,200 & 1 & $[1,1]$ & 1 & 7.254659\\
+10 & 27,225 & 1 & $[1,1]$ & 1 & 2.480041\\
+11 & 5,227,200 & 1 & $[1,1]$ & 1 & 4.375566\\
+12 & 19,876,428 & 1 & $[1,1]$ & 1 & 7.315072\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:rank}\par\smallskip
+Table \thetable. Curves $C_q$ at 40-digit working precision, rounded to six decimals.
+\end{center}
+
+The exact search in Theorem~\ref{thm:exceptions} gives Table~\ref{tab:except}.
+The test of \eqref{small} yielded no admissible roots through $q=50$.
+The table is exhaustive over rational charges in this range, with no
+charge-height cutoff.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$q$ & $k$ & $c$ & $\nu$ & Generic $q+1$\\
+\midrule
+8 & 3 & 4 & 4 & 9\\
+25 & 4 & 10 & 5 & 26\\
+25 & 20 & 4 & 21 & 26\\
+36 & 6 & 11 & 7 & 37\\
+36 & 25 & $24/5$ & 26 & 37\\
+49 & 20 & 7 & 21 & 50\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:except}\par\smallskip
+Table \thetable. All points with $3\le q\le50$, $\grav\ne0$ and $\nu<q+1$.
+\end{center}
+
+\paragraph{Scope.}
+The elliptic reduction depends on the specified multiplets and mixed
+unbroken generator. General charge varieties can have higher dimension
+\cite{GN}. We permit any finite colorless scalar content and a bare
+singlet mass, and study perturbative masses about an aligned vacuum.
+Fixing a smaller scalar sector or forbidding bare terms changes the
+minimization problem. These high-isospin models serve as tests of anomaly
+constraints. Phenomenological viability requires independent checks of
+the gauge-boson spectrum, couplings and scalar dynamics.
+
+\newpage
+\section{Conclusion}
+In this one-family class, electromagnetic pairing isolates a curve
+depending only on weak dimension. Its distinguished point has infinite
+order at every higher weak isospin, giving quantized counterexamples to
+automatic mixed cancellation even after the colored mass condition.
+The mixed equation selects a unique paired ray. Away from that ray, the
+charge imbalance after symmetry breaking determines the minimum fermion
+content for a massive charged spectrum. The gap from four singlets
+to $q+1$ persists outside a finite list at each dimension.
+
+Two arithmetic questions remain. Does \eqref{small} ever have an admissible
+root as $q$ varies? Are there infinitely many dimensions with an exceptional
+integer $k>1$? The finite search establishes neither assertion. A separate
+physical extension would constrain the representations of the Higgs fields
+and require the original singlet $E$ to obtain its mass solely by symmetry
+breaking.
+
+\paragraph{Code and data.}
+The accompanying \texttt{check\_spectra.py} uses exact rational arithmetic
+for Table~\ref{tab:except}, the tangent construction and the charge examples.
+The script \texttt{anomaly\_ranks.gp} reproduces Table~\ref{tab:rank}.
+Both scripts and their outputs are included with the source.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with the literature search, mathematical derivations,
+code, computations and drafting.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{Rudaz} S. Rudaz, Electric-charge quantization in the standard model,
+\doi{10.1103/PhysRevD.41.2619}{Phys. Rev. D \textbf{41}, 2619 (1990)}.
+\bibitem{Lew} H. Lew and R. R. Volkas, New physics motivated by the low energy
+approach to electric charge quantization, \ax{hep-ph/9410277}.
+\bibitem{LT} N. Lohitsiri and D. Tong, Hypercharge quantisation and Fermat's last
+theorem, \doi{10.21468/SciPostPhys.8.1.009}{SciPost Phys. \textbf{8}, 009 (2020)},
+\ax{1907.00514}.
+\bibitem{LM} Y. L\"u and J. A. Minahan, Notes on anomalies, elliptic curves and
+the BS-D conjecture, \doi{10.1088/1751-8121/ab5ac3}{J. Phys. A \textbf{53},
+024001 (2020)}, \ax{1908.04115}.
+\bibitem{WWW} J. Wang, X.-G. Wen and E. Witten, A new $\SU(2)$ anomaly,
+\doi{10.1063/1.5082852}{J. Math. Phys. \textbf{60}, 052301 (2019)}, \ax{1810.00844}.
+\bibitem{Sil} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+2nd ed., Graduate Texts in Mathematics 106, Springer (2009).
+\bibitem{CGK} N. Craig, I. Garcia Garcia and G. D. Kribs, The UV fate of anomalous
+$\U(1)$s and the swampland, \doi{10.1007/JHEP11(2020)063}{JHEP \textbf{11},
+063 (2020)}, \ax{1912.10054}.
+\bibitem{Cremona} J. E. Cremona, \href{https://github.com/JohnCremona/ecdata}{Elliptic
+curve data}, \texttt{allgens.10000-19999}, record 15552 bq 2.
+\bibitem{BSD} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026}{On the Birch and Swinnerton-Dyer conjecture for elliptic curves over $\QQ$},
+preprint (2026-12-19).
+\bibitem{Pari} The PARI Group, \href{https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html}{PARI/GP, functions for elliptic curves}, version 2.17.4.
+\bibitem{GN} B. Gripaios and K. L. N. Nguyen, Anomaly cancellation for a $\U(1)$ factor,
+\ax{2508.11583}.
+\end{thebibliography}
+\endgroup
+\end{document}
